@@ -81,6 +81,9 @@ const char* modelSelectLoad(ModelCell* model, bool alarms)
 
   // Enable widget refresh
   MainWindow::instance()->enableWidgetRefresh(true);
+    
+  // Reset quick menu
+  QuickMenu::resetFavorites();
 
   storageDirty(EE_GENERAL);
   storageCheck(true);
@@ -661,6 +664,9 @@ void ModelLabelsWindow::newModel()
 
     // Main view layout
     LayoutFactory::loadCustomScreens();
+
+    // Reset quick menu
+    QuickMenu::resetFavorites();
   });
 }
 
